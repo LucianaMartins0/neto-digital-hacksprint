@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/page_margin"
+    android:paddingEnd="@dimen/page_margin"
+    android:paddingTop="@dimen/spacing_section">
+
+    <!-- Boas Vindas-->
+    <TextView
+        android:id="@+id/tvWelcomeTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Olá! Que bom te ver por aqui!"
+        android:textColor="@color/text_primary"
+        android:textSize="@dimen/text_title"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="@dimen/spacing_md" />
+
+    <TextView
+        android:id="@+id/tvWelcomeDescription"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Sou o Neto Digital. Estou aqui para ajudar você a utilizar a tecnologia com mais facilidade."
+        android:textColor="@color/text_secondary"
+        android:textSize="@dimen/text_body_sm"
+        android:gravity="center"
+        android:lineSpacingExtra="4dp" />
+
+    <!-- Título das sugestões-->
+
+    <TextView
+        android:id="@+id/tvSuggestionsTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Experimente perguntar:"
+        android:textColor="@color/text_primary"
+        android:textSize="@dimen/text_body"
+        android:textStyle="bold"
+        android:layout_marginTop="@dimen/spacing_section"
+        android:layout_marginBottom="@dimen/spacing_md" />
+
+    <TextView
+        android:id="@+id/tvSuggestionWhatsapp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_suggestion"
+        android:gravity="center_vertical"
+        android:minHeight="64dp"
+        android:padding="@dimen/spacing_md"
+        android:text="Como faço para enviar uma foto pelo WhatsApp?"
+        android:textColor="@color/text_primary"
+        android:textSize="@dimen/text_body_sm" />
+
+    <TextView
+        android:id="@+id/tvSuggestionWifi"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_sm"
+        android:background="@drawable/bg_suggestion"
+        android:gravity="center_vertical"
+        android:minHeight="64dp"
+        android:padding="@dimen/spacing_md"
+        android:text="Como conecto meu celular ao Wi-Fi?"
+        android:textColor="@color/text_primary"
+        android:textSize="@dimen/text_body_sm" />
+
+    <TextView
+        android:id="@+id/tvSuggestionVideo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_sm"
+        android:background="@drawable/bg_suggestion"
+        android:gravity="center_vertical"
+        android:minHeight="64dp"
+        android:padding="@dimen/spacing_md"
+        android:text="Como faço uma chamada de vídeo?"
+        android:textColor="@color/text_primary"
+        android:textSize="@dimen/text_body_sm" />
+
+</LinearLayout>
