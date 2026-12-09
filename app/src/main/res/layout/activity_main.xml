@@ -52,9 +52,19 @@
         app:layout_constraintEnd_toEndOf="parent" >
 
         <include
+            android:id="@+id/welcomeView"
             layout="@layout/layout_welcome"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvMessages"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingStart="@dimen/page_margin"
+            android:paddingEnd="@dimen/page_margin"
+            android:visibility="gone" />
     </FrameLayout>
 
     <!-- Campo de digitação-->

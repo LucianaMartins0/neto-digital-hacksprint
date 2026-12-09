@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="vertical"
+    android:gravity="end"
+    android:paddingTop="@dimen/spacing_xs">
+
+    <TextView
+        android:id="@+id/tvMessageText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="48dp"
+        android:background="@drawable/bg_message_user"
+        android:padding="@dimen/spacing_md"
+        android:maxWidth="320dp"
+        android:textColor="@color/on_primary_container"
+        android:textSize="@dimen/text_body_sm"
+        android:lineSpacingExtra="4dp"
+        tools:text="Como faço para enviar uma foto pelo WhatsApp?" />
+</LinearLayout>
