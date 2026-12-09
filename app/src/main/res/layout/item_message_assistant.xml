@@ -43,6 +43,8 @@
         android:maxWidth="320dp"
         android:textColor="@color/text_primary"
         android:textSize="@dimen/text_body_sm"
-        android:lineSpacingExtra="4dp"
+        android:lineSpacingExtra="6dp"
+        android:breakStrategy="high_quality"
+        android:hyphenationFrequency="normal"
         tools:text="Claro! Vou ajudar você. Primeiro, abra o WhatsApp e escolha a conversa." />
 </LinearLayout>

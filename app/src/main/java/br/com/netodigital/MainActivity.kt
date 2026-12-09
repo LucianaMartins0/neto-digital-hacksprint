@@ -104,7 +104,21 @@ class MainActivity : AppCompatActivity() {
             messageAdapter.updateMessage(
                 loadingPosition,
                 Message(
-                    content = "Claro! Vou ajudar você. Esta é uma resposta para teste.",
+                    content = """
+                        Claro! Vou ensinar você a enviar uma foto pelo WhatsApp.
+
+                        1. Abra o WhatsApp no seu celular.
+
+                        2. Escolha a conversa da pessoa para quem deseja enviar a foto.
+
+                        3. Toque no ícone de clipe ou no botão de adicionar anexo.
+
+                        4. Escolha a opção Galeria e selecione a foto desejada.
+
+                        5. Por último, toque no botão de enviar.
+
+                        Pronto! Sua foto será enviada.
+                    """.trimIndent(),
                     isFromUser = false
                 )
             )
