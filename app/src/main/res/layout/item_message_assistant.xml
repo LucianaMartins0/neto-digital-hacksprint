@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="vertical"
+    android:gravity="start"
+    android:paddingTop="@dimen/spacing_xs"
+    android:paddingBottom="@dimen/spacing_xs">
+
+    <LinearLayout
+        android:id="@+id/loadingContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/bg_message_assistant"
+        android:padding="@dimen/spacing_md"
+        android:visibility="gone">
+
+        <ProgressBar
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:indeterminate="true" />
+
+        <TextView
+            android:id="@+id/tvLoading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_sm"
+            android:text="Estou preparando um resposta..."
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_body_sm" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvMessageText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="48dp"
+        android:background="@drawable/bg_message_assistant"
+        android:padding="@dimen/spacing_md"
+        android:maxWidth="320dp"
+        android:textColor="@color/text_primary"
+        android:textSize="@dimen/text_body_sm"
+        android:lineSpacingExtra="6dp"
+        android:breakStrategy="high_quality"
+        android:hyphenationFrequency="normal"
+        tools:text="Claro! Vou ajudar você. Primeiro, abra o WhatsApp e escolha a conversa." />
+</LinearLayout>
