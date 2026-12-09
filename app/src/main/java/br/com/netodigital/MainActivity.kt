@@ -41,6 +41,7 @@ class MainActivity : AppCompatActivity() {
 
         setupRecyclerView()
         setupSendButton()
+        setupSuggestionClicks()
         //loadTestMessages()
 
 }
@@ -56,12 +57,12 @@ class MainActivity : AppCompatActivity() {
 
     private fun setupSendButton() {
         binding.btnSend.setOnClickListener {
-            sendMessage()
+            sendMessage(binding.edtMessage.text.toString())
         }
     }
 
-    private fun sendMessage(){
-        val messageText = binding.edtMessage.text.toString().trim()
+    private fun sendMessage(text: String){
+        val messageText = text.trim()
 
         if (messageText.isEmpty()){
             return
@@ -82,22 +83,19 @@ class MainActivity : AppCompatActivity() {
         binding.rvMessages.scrollToPosition(messageAdapter.itemCount -1)
     }
 
-    /*private fun loadTestMessages(){
-        messageAdapter.addMessage(
-            Message(
-                content = "Como faço para enviar uma foto pelo WhatsApp?",
-                isFromUser = true
-            )
-        )
+    private fun setupSuggestionClicks() {
 
-        messageAdapter.addMessage(
-            Message(
-                content = "Claro! Vou ajudar você. Primeiro, abra o WhatsApp e escolha a conversa para a qual deseja enviar a foto.",
-                isFromUser = false
-            )
-        )
+        binding.welcomeView.tvSuggestionWhatsapp.setOnClickListener {
+            sendMessage(binding.welcomeView.tvSuggestionWhatsapp.text.toString())
+        }
 
-        binding.welcomeView.root.visibility = View.GONE
-        binding.rvMessages.visibility = View.VISIBLE
-    }*/
+        binding.welcomeView.tvSuggestionWifi.setOnClickListener {
+            sendMessage(binding.welcomeView.tvSuggestionWifi.text.toString())
+        }
+
+        binding.welcomeView.tvSuggestionVideo.setOnClickListener {
+            sendMessage(binding.welcomeView.tvSuggestionVideo.text.toString())
+        }
+    }
+
 }
