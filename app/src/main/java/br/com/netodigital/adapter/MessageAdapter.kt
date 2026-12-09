@@ -7,6 +7,7 @@ import androidx.viewbinding.ViewBinding
 import br.com.netodigital.databinding.ItemMessageAssistantBinding
 import br.com.netodigital.databinding.ItemMessageUserBinding
 import br.com.netodigital.model.Message
+import android.view.View
 
 class MessageAdapter (
     private val messages: MutableList<Message>
@@ -25,7 +26,14 @@ class MessageAdapter (
                     binding.tvMessageText.text = message.content
                 }
                 is ItemMessageAssistantBinding -> {
-                    binding.tvMessageText.text = message.content
+                    if (message.isLoading) {
+                        binding.loadingContainer.visibility = View.VISIBLE
+                        binding.tvMessageText.visibility = View.GONE
+                    } else {
+                        binding.loadingContainer.visibility = View.GONE
+                        binding.tvMessageText.visibility = View.VISIBLE
+                        binding.tvMessageText.text = message.content
+                    }
                 }
             }
         }
@@ -66,5 +74,10 @@ class MessageAdapter (
     fun addMessage(message: Message) {
         messages.add(message)
         notifyItemInserted(messages.size - 1)
+    }
+
+    fun updateMessage(positon: Int, message: Message) {
+        messages[positon] = message
+        notifyItemChanged(positon)
     }
 }

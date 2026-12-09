@@ -10,11 +10,15 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import br.com.netodigital.adapter.MessageAdapter
 import br.com.netodigital.databinding.ActivityMainBinding
 import br.com.netodigital.model.Message
+import android.os.Handler
+import android.os.Looper
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private lateinit var messageAdapter: MessageAdapter
+
+    private val handler = Handler(Looper.getMainLooper())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -78,9 +82,39 @@ class MainActivity : AppCompatActivity() {
         binding.welcomeView.root.visibility = View.GONE
         binding.rvMessages.visibility = View.VISIBLE
 
+        val loadingPosition = messageAdapter.itemCount
+
+        messageAdapter.addMessage(
+            Message (
+                content = "",
+                isFromUser = false,
+                isLoading = true
+            )
+        )
+
+        // Impede que o usuário digite uma nova mensagem enquanto o assisnte prepara a resposta
+        binding.edtMessage.isEnabled = false
+        binding.btnSend.isEnabled = false
+
         binding.edtMessage.text.clear()
 
-        binding.rvMessages.scrollToPosition(messageAdapter.itemCount -1)
+        binding.rvMessages.scrollToPosition(messageAdapter.itemCount - 1)
+
+        handler.postDelayed({
+            messageAdapter.updateMessage(
+                loadingPosition,
+                Message(
+                    content = "Claro! Vou ajudar você. Esta é uma resposta para teste.",
+                    isFromUser = false
+                )
+            )
+
+            //Habilita novamente o campo de digitação depois do assistente responder
+            binding.edtMessage.isEnabled = true
+            binding.btnSend.isEnabled = true
+
+            binding.rvMessages.scrollToPosition(messageAdapter.itemCount - 1)
+        }, 2000)
     }
 
     private fun setupSuggestionClicks() {
