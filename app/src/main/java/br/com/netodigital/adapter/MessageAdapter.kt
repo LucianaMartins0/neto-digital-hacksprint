@@ -8,6 +8,7 @@ import br.com.netodigital.databinding.ItemMessageAssistantBinding
 import br.com.netodigital.databinding.ItemMessageUserBinding
 import br.com.netodigital.model.Message
 import android.view.View
+import io.noties.markwon.Markwon
 
 class MessageAdapter (
     private val messages: MutableList<Message>
@@ -18,7 +19,7 @@ class MessageAdapter (
         private const val VIEW_TYPE_ASSISTANT = 2
     }
 
-    class MessageViewHolder(private val binding: ViewBinding) : RecyclerView.ViewHolder(binding.root) {
+    class MessageViewHolder(private val binding: ViewBinding, private val markown: Markwon) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(message: Message) {
             when(binding) {
@@ -32,7 +33,10 @@ class MessageAdapter (
                     } else {
                         binding.loadingContainer.visibility = View.GONE
                         binding.tvMessageText.visibility = View.VISIBLE
-                        binding.tvMessageText.text = message.content
+                        markown.setMarkdown(
+                            binding.tvMessageText,
+                            message.content
+                        )
                     }
                 }
             }
@@ -59,7 +63,9 @@ class MessageAdapter (
             }
             else -> throw IllegalArgumentException("Tipo de mensagem inválido")
         }
-        return MessageViewHolder(binding)
+        val markwon = Markwon.create(parent.context)
+
+        return MessageViewHolder(binding, markwon)
     }
 
     override fun onBindViewHolder(holder: MessageViewHolder, position: Int) {
