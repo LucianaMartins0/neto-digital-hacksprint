@@ -9,6 +9,7 @@ import java.io.InputStreamReader
 import java.io.OutputStreamWriter
 import java.net.HttpURLConnection
 import java.net.URL
+import android.util.Log
 
 class GeminiService(private val apiKey: String) {
 
@@ -27,7 +28,7 @@ class GeminiService(private val apiKey: String) {
             return@withContext "A chave da API do Gemini ainda não foi configurada no aplicativo. Peça ajuda para inserir a chave de teste."
         }
 
-        val urlString = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$apiKey"
+        val urlString = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
         var connection: HttpURLConnection? = null
 
         try {
@@ -38,6 +39,7 @@ class GeminiService(private val apiKey: String) {
                 connectTimeout = 15000
                 readTimeout = 20000
                 doOutput = true
+                setRequestProperty("x-goog-api-key", apiKey)
             }
 
             val payload = JSONObject().apply {
@@ -82,6 +84,7 @@ class GeminiService(private val apiKey: String) {
             }
 
         } catch (e: Exception) {
+            Log.e("GemineService", "Erro ao comunicar com o Gemini", e)
             return@withContext "Não consegui conectar à internet agora. Verifique se o Wi-Fi ou os dados móveis estão ligados e tente de novo."
         } finally {
             connection?.disconnect()

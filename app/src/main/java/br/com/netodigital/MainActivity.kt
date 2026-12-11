@@ -10,15 +10,20 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import br.com.netodigital.adapter.MessageAdapter
 import br.com.netodigital.databinding.ActivityMainBinding
 import br.com.netodigital.model.Message
-import android.os.Handler
-import android.os.Looper
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
+import br.com.netodigital.service.GeminiService
+//import android.os.Handler
+//import android.os.Looper
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private lateinit var messageAdapter: MessageAdapter
 
-    private val handler = Handler(Looper.getMainLooper())
+    private val geminiService by lazy {
+        GeminiService(BuildConfig.GEMINI_API_KEY)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -92,7 +97,7 @@ class MainActivity : AppCompatActivity() {
             )
         )
 
-        // Impede que o usuário digite uma nova mensagem enquanto o assisnte prepara a resposta
+        // Impede que o usuário digite uma nova mensagem enquanto o assistente prepara a resposta
         binding.edtMessage.isEnabled = false
         binding.btnSend.isEnabled = false
 
@@ -100,35 +105,32 @@ class MainActivity : AppCompatActivity() {
 
         binding.rvMessages.scrollToPosition(messageAdapter.itemCount - 1)
 
-        handler.postDelayed({
-            messageAdapter.updateMessage(
-                loadingPosition,
-                Message(
-                    content = """
-                        Claro! Vou ensinar você a enviar uma foto pelo WhatsApp.
+        lifecycleScope.launch {
+            try {
+                val resposta = geminiService.enviarMensagem(messageText)
 
-                        1. Abra o WhatsApp no seu celular.
-
-                        2. Escolha a conversa da pessoa para quem deseja enviar a foto.
-
-                        3. Toque no ícone de clipe ou no botão de adicionar anexo.
-
-                        4. Escolha a opção Galeria e selecione a foto desejada.
-
-                        5. Por último, toque no botão de enviar.
-
-                        Pronto! Sua foto será enviada.
-                    """.trimIndent(),
-                    isFromUser = false
+                messageAdapter.updateMessage(
+                    loadingPosition,
+                    Message(
+                        content = resposta,
+                        isFromUser = false
+                    )
                 )
-            )
+            } catch (e: Exception) {
+                messageAdapter.updateMessage(
+                    loadingPosition,
+                    Message (
+                        content = "Não consegui responder agora. Tente novamente, por gentileza.",
+                        isFromUser = false
+                    )
+                )
+            } finally {
+                binding.edtMessage.isEnabled = true
+                binding.btnSend.isEnabled = true
 
-            //Habilita novamente o campo de digitação depois do assistente responder
-            binding.edtMessage.isEnabled = true
-            binding.btnSend.isEnabled = true
-
-            binding.rvMessages.scrollToPosition(messageAdapter.itemCount - 1)
-        }, 2000)
+                binding.rvMessages.scrollToPosition(messageAdapter.itemCount -1)
+            }
+        }
     }
 
     private fun setupSuggestionClicks() {
