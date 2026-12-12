@@ -6,24 +6,22 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import br.com.netodigital.adapter.MessageAdapter
 import br.com.netodigital.databinding.ActivityMainBinding
 import br.com.netodigital.model.Message
-import androidx.lifecycle.lifecycleScope
-import kotlinx.coroutines.launch
 import br.com.netodigital.service.GeminiService
-//import android.os.Handler
-//import android.os.Looper
+import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private lateinit var messageAdapter: MessageAdapter
 
-    private val geminiService by lazy {
-        GeminiService(BuildConfig.GEMINI_API_KEY)
-    }
+
+    private val apiKey = "COLE_SUA_CHAVE_AQUI"
+    private val geminiService by lazy { GeminiService(apiKey) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,7 +30,7 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        ViewCompat.setOnApplyWindowInsetsListener(binding.main) {v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
 
             val ime = insets.getInsets(
@@ -52,8 +50,7 @@ class MainActivity : AppCompatActivity() {
         setupSendButton()
         setupSuggestionClicks()
         //loadTestMessages()
-
-}
+    }
 
     private fun setupRecyclerView() {
         messageAdapter = MessageAdapter(mutableListOf())
@@ -70,10 +67,10 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun sendMessage(text: String){
+    private fun sendMessage(text: String) {
         val messageText = text.trim()
 
-        if (messageText.isEmpty()){
+        if (messageText.isEmpty()) {
             return
         }
 
@@ -90,7 +87,7 @@ class MainActivity : AppCompatActivity() {
         val loadingPosition = messageAdapter.itemCount
 
         messageAdapter.addMessage(
-            Message (
+            Message(
                 content = "",
                 isFromUser = false,
                 isLoading = true
@@ -106,30 +103,21 @@ class MainActivity : AppCompatActivity() {
         binding.rvMessages.scrollToPosition(messageAdapter.itemCount - 1)
 
         lifecycleScope.launch {
-            try {
-                val resposta = geminiService.enviarMensagem(messageText)
+            val respostaIA = geminiService.enviarMensagem(messageText)
 
-                messageAdapter.updateMessage(
-                    loadingPosition,
-                    Message(
-                        content = resposta,
-                        isFromUser = false
-                    )
+            messageAdapter.updateMessage(
+                loadingPosition,
+                Message(
+                    content = respostaIA,
+                    isFromUser = false
                 )
-            } catch (e: Exception) {
-                messageAdapter.updateMessage(
-                    loadingPosition,
-                    Message (
-                        content = "Não consegui responder agora. Tente novamente, por gentileza.",
-                        isFromUser = false
-                    )
-                )
-            } finally {
-                binding.edtMessage.isEnabled = true
-                binding.btnSend.isEnabled = true
+            )
 
-                binding.rvMessages.scrollToPosition(messageAdapter.itemCount -1)
-            }
+            // Habilita novamente o campo de digitação depois do assistente responder
+            binding.edtMessage.isEnabled = true
+            binding.btnSend.isEnabled = true
+
+            binding.rvMessages.scrollToPosition(messageAdapter.itemCount - 1)
         }
     }
 
@@ -147,5 +135,4 @@ class MainActivity : AppCompatActivity() {
             sendMessage(binding.welcomeView.tvSuggestionVideo.text.toString())
         }
     }
-
 }
