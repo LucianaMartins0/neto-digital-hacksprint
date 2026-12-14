@@ -50,5 +50,9 @@ Por motivos de segurança, a chave da API do Google Gemini não está incluída 
 * **Luciana Martins**
 * **Vinicius Ulian**
 
+## 📸 Telas do Aplicativo
+<img width="369" height="800" alt="image" src="https://github.com/user-attachments/assets/53433c87-1610-45b5-a42f-f37b2c65407a" />
+
+
 ---
 *Desenvolvido com empatia para tornar a tecnologia mais humana e acessível. 🚀*
